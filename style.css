@@ -1,0 +1,449 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-pink: #ffb6c1;
+    --light-pink: #ffe4e1;
+    --dark-pink: #ff69b4;
+    --purple: #dda0dd;
+    --light-purple: #e6e6fa;
+    --white: #ffffff;
+    --text-dark: #4a4a4a;
+    --text-light: #777777;
+    --shadow: rgba(255, 182, 193, 0.3);
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #f0e6ff 50%, #ffeef8 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 导航栏 */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-pink) 0%, var(--purple) 100%);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px var(--shadow);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 1.8rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+/* 首页横幅 */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.avatar {
+    font-size: 8rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.hero h1 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 3.5rem;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px var(--shadow);
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.sparkles {
+    font-size: 2rem;
+    animation: sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 浮动元素 */
+.floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.float-item {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: float 6s infinite ease-in-out;
+}
+
+.float-item:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.float-item:nth-child(2) { top: 60%; left: 85%; animation-delay: 1s; }
+.float-item:nth-child(3) { top: 80%; left: 15%; animation-delay: 2s; }
+.float-item:nth-child(4) { top: 30%; left: 80%; animation-delay: 3s; }
+.float-item:nth-child(5) { top: 70%; left: 50%; animation-delay: 4s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+/* 章节标题 */
+.section-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--dark-pink);
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-pink), var(--purple));
+    margin: 15px auto;
+    border-radius: 2px;
+}
+
+/* 关于我 */
+.about {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.about-card {
+    background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-purple) 100%);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: transform 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-10px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.about-card h3 {
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.about-card p {
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+/* 兴趣爱好 */
+.hobbies {
+    padding: 100px 0;
+}
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.hobby-card {
+    background: var(--white);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px var(--shadow);
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+.hobby-card:hover {
+    border-color: var(--primary-pink);
+    transform: scale(1.05);
+}
+
+.hobby-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.hobby-card h3 {
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.hobby-card p {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.hobby-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-pink), var(--purple));
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* 照片墙 */
+.gallery {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.photo-item {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px var(--shadow);
+    transition: transform 0.3s;
+}
+
+.photo-item:hover {
+    transform: rotate(3deg) scale(1.05);
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-purple) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.photo-placeholder span {
+    font-size: 1rem;
+    margin-top: 10px;
+    color: var(--text-light);
+}
+
+.photo-placeholder:hover {
+    background: linear-gradient(135deg, var(--primary-pink) 0%, var(--purple) 100%);
+}
+
+/* 留言板 */
+.guestbook {
+    padding: 100px 0;
+}
+
+.guestbook-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.message-form {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow);
+    margin-bottom: 40px;
+}
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid var(--light-pink);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.message-form input:focus,
+.message-form textarea:focus {
+    outline: none;
+    border-color: var(--dark-pink);
+}
+
+.message-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.message-form button {
+    background: linear-gradient(135deg, var(--primary-pink) 0%, var(--purple) 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.message-form button:hover {
+    transform: scale(1.05);
+}
+
+.messages-list {
+    space-y: 20px;
+}
+
+.message-item {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 15px var(--shadow);
+    border-left: 4px solid var(--primary-pink);
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.message-header strong {
+    color: var(--dark-pink);
+}
+
+.message-time {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* 页脚 */
+.footer {
+    background: linear-gradient(135deg, var(--dark-pink) 0%, var(--purple) 100%);
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer p {
+    margin-bottom: 10px;
+}
+
+.footer-icons {
+    font-size: 1.5rem;
+    margin-top: 15px;
+}
+
+.footer-icons span {
+    margin: 0 10px;
+    animation: bounce 2s infinite;
+}
+
+.footer-icons span:nth-child(2) { animation-delay: 0.5s; }
+.footer-icons span:nth-child(3) { animation-delay: 1s; }
+.footer-icons span:nth-child(4) { animation-delay: 1.5s; }
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .about-content,
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+}

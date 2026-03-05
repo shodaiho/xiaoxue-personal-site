@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小雪的个人空间 ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🌸 小雪的空间</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#hobbies">兴趣爱好</a></li>
+                <li><a href="#gallery">照片墙</a></li>
+                <li><a href="#guestbook">留言板</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 首页横幅 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="avatar">👧</div>
+            <h1>你好呀，我是小雪！</h1>
+            <p class="subtitle">小学六年级 | 热爱生活 | 喜欢画画和阅读</p>
+            <div class="sparkles">✨ 🌟 💫</div>
+        </div>
+        <div class="floating-elements">
+            <span class="float-item">🌸</span>
+            <span class="float-item">🎀</span>
+            <span class="float-item">⭐</span>
+            <span class="float-item">🦋</span>
+            <span class="float-item">🌈</span>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">🌟 关于我</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="card-icon">🎒</div>
+                    <h3>我的学校</h3>
+                    <p>阳光小学六年级</p>
+                    <p>班长 | 三好学生</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🎨</div>
+                    <h3>我的特长</h3>
+                    <p>画画、书法、钢琴</p>
+                    <p>校内美术比赛一等奖</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">📚</div>
+                    <h3>我的梦想</h3>
+                    <p>成为一名画家</p>
+                    <p>用画笔记录美好生活</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 兴趣爱好 -->
+    <section id="hobbies" class="hobbies">
+        <div class="container">
+            <h2 class="section-title">🎨 我的兴趣爱好</h2>
+            <div class="hobby-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎨</div>
+                    <h3>画画</h3>
+                    <p>最喜欢画风景和动漫人物，已经学了5年画画啦！</p>
+                    <div class="hobby-tag">坚持5年</div>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">📖</div>
+                    <h3>阅读</h3>
+                    <p>最爱看《哈利波特》和《小王子》，还有科普书籍！</p>
+                    <div class="hobby-tag">每月5本</div>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎹</div>
+                    <h3>钢琴</h3>
+                    <p>已经考过6级了，每天练习1小时，喜欢弹奏流行歌曲。</p>
+                    <div class="hobby-tag">6级证书</div>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">✍️</div>
+                    <h3>书法</h3>
+                    <p>学习硬笔书法3年，作品在校内展览过呢！</p>
+                    <div class="hobby-tag">校级展览</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片墙 -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">📸 我的照片墙</h2>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <div class="photo-placeholder">🎨<span>我的画作</span></div>
+                </div>
+                <div class="photo-item">
+                    <div class="photo-placeholder">🏆<span>获奖证书</span></div>
+                </div>
+                <div class="photo-item">
+                    <div class="photo-placeholder">🎹<span>钢琴演出</span></div>
+                </div>
+                <div class="photo-item">
+                    <div class="photo-placeholder">✈️<span>旅行时光</span></div>
+                </div>
+                <div class="photo-item">
+                    <div class="photo-placeholder">👨‍👩‍👧<span>全家福</span></div>
+                </div>
+                <div class="photo-item">
+                    <div class="photo-placeholder">🎂<span>生日派对</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 留言板 -->
+    <section id="guestbook" class="guestbook">
+        <div class="container">
+            <h2 class="section-title">💌 留言板</h2>
+            <div class="guestbook-content">
+                <form class="message-form" onsubmit="addMessage(event)">
+                    <input type="text" id="visitor-name" placeholder="你的名字" required>
+                    <textarea id="visitor-message" placeholder="给我留言吧..." required></textarea>
+                    <button type="submit">✨ 发送留言</button>
+                </form>
+                <div id="messages-list" class="messages-list">
+                    <div class="message-item">
+                        <div class="message-header">
+                            <strong>妈妈</strong>
+                            <span class="message-time">2026-03-05</span>
+                        </div>
+                        <p>宝贝女儿最棒了！加油！💕</p>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-header">
+                            <strong>班主任李老师</strong>
+                            <span class="message-time">2026-03-04</span>
+                        </div>
+                        <p>小雪是个优秀的学生，继续加油！🌟</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>🌸 小雪的个人空间 © 2026</p>
+            <p>用 ❤️ 和 ✨ 制作</p>
+            <div class="footer-icons">
+                <span>🌸</span>
+                <span>🎀</span>
+                <span>⭐</span>
+                <span>🦋</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
